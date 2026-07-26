@@ -4,8 +4,8 @@ local textbox = {
 
 function textbox:_ready()
 	local TextBoxStateController = require("TextBoxStateController");
-	local TextNode = self:get_node("TextContent/Text")
-	TextBoxStateController.new(self, TextNode)
+	local TextNode = self:get_node("TextContent/Text");
+	TextBoxStateController.new(self, TextNode);
 end;
 
 function textbox:_input(event)
