@@ -72,7 +72,7 @@ NPCStates.Walk = {
 	Enter = function (self)
 		-- print(self.name .. " is now walking")
 		self.rotation = Vector3(0, randomAngle(360), 0);
-		self.speed = 10;
+		self.speed = 8;
 		self.maxWalkTime = 5;
 		self.currentWalkTime = randomTime(self.maxWalkTime)
 		return;
