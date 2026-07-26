@@ -45,7 +45,7 @@ local function endInteraction(ControlNode)
 	print(table.concat(ControlNode.total_dialogue))
 	table.insert(GlobalVariables.interacted, table.concat(ControlNode.total_dialogue))
 	GlobalVariables.global_interact = true
-	GlobalVariables:get_node("InteractTimer"):start()
+	GlobalVariables:get_node("InteractCooldown"):start()
 	return
 end;
 

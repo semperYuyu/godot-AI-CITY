@@ -43,7 +43,7 @@ InteractableStates.Interactable = {
 	end;
 
 	Update = function(self, dt)
-		if not self.interacted then
+		if not self.interacted and self.entered then
 			if self.Type == "INTERACT" then
 				if Input:is_action_just_pressed("INTERACT") then
 					self.Callback()

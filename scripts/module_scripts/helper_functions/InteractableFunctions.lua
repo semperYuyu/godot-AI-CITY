@@ -15,7 +15,7 @@ Interactables.spawnTextBox = function(firstDialogue, secondDialogue)
   TextBox.total_dialogue = firstDialogue;
   TextBox.alternate_dialogue = secondDialogue;
 
-  if GlobalVariables.global_interact and GlobalVariables:get_node("InteractTimer").time_left <= 0 then
+  if GlobalVariables.global_interact and GlobalVariables:get_node("InteractCooldown").time_left <= 0 then
 			Array_TextBoxes:add_child(TextBox)
 		end;
 
