@@ -1,64 +1,15 @@
-local PlayerStates = {
-	extends = Node,
-}
-
-local function attemptMovement()
-	if (Input:is_action_pressed("MOVE_LEFT") or
-	Input:is_action_pressed("MOVE_RIGHT") or
-	Input:is_action_pressed("MOVE_FORWARD") or
-	Input:is_action_pressed("MOVE_BACKWARD")) and
-	GlobalVariables.global_interact then
-		return true;
-	end;
-
-	return false;
-end;
-
-local function attemptJump()
-	if Input:is_action_just_pressed("JUMP") and GlobalVariables.global_interact then
-		return true;
-	end;
-	return false;
-end;
-
-local function allowMouseLockToggle()
-	if Input:is_action_just_pressed("MENU") and GlobalVariables.global_interact then
-		Input.mouse_mode = Input.mouse_mode == Input.MOUSE_MODE_VISIBLE and Input.MOUSE_MODE_CAPTURED;
-	end;
-
-	return;
-end;
-
-local function playSound(self, sound)
-	self.SoundController.stream = sound
-	self.SoundController:play()
-	return;
-end;
-
-local function loopAnimation(self, animation)
-	self.Model:get_node("AnimationPlayer"):get_animation(animation).loop_mode = Animation.LOOP_LINEAR
-	self.Model:get_node("AnimationPlayer"):play(animation)
-	return;
-end;
-
-local function stopAnimation(self)
-	self.Model:get_node("AnimationPlayer"):stop()
-	return;
-end;
-
-local function playAnimation(self, animation)
-	self.Model:get_node("AnimationPlayer"):play(animation)
-	return;
-end
+local PlayerStates = {};
+local PlayerMethods = require("PlayerMethods");
+local GenericMethods = require("GenericMethods");
 
 PlayerStates.Idle = {
 	Enter = function (self)
-		loopAnimation(self, "Idle")
+		GenericMethods.loopAnimation(self, "Idle")
 		return;
 	end;
 
 	Exit = function (self)
-		stopAnimation(self)
+		GenericMethods.stopAnimation(self)
 		return;
 	end;
 
@@ -70,13 +21,13 @@ PlayerStates.Idle = {
 		if not self:is_on_floor() then
 			self:switchState(PlayerStates.Fall);
 			return;
-		elseif attemptMovement() and Input:is_action_pressed("ALTERNATE") then
+		elseif PlayerMethods.attemptMovement() and Input:is_action_pressed("ALTERNATE") then
 			self:switchState(PlayerStates.Run);
 			return;
-		elseif attemptMovement() then
+		elseif PlayerMethods.attemptMovement() then
 			self:switchState(PlayerStates.Walk);
 			return;
-		elseif attemptJump() and self:is_on_floor() then
+		elseif PlayerMethods.attemptJump() and self:is_on_floor() then
 			self:switchState(PlayerStates.Jump);
 			return;
 		end;
@@ -84,20 +35,20 @@ PlayerStates.Idle = {
 
 	Physics_Update = function (self)
 		-- do nothing !
-		allowMouseLockToggle()
+		PlayerMethods.allowMenu()
 	end;
 }
 
 PlayerStates.Walk = {
 	Enter = function (self)
 		self.move_speed = 8
-		loopAnimation(self, "Walk");
+		GenericMethods.loopAnimation(self, "Walk");
 		return;
 	end;
 
 	Exit = function (self)
 		self.move_speed = nil;
-		stopAnimation(self);
+		GenericMethods.stopAnimation(self);
 		return;
 	end;
 
@@ -106,7 +57,7 @@ PlayerStates.Walk = {
 	end;
 
 	Update = function (self, dt)
-		if attemptJump() then
+		if PlayerMethods.attemptJump() then
 			self:switchState(PlayerStates.Jump)
 			return;
 		elseif not self:is_on_floor() then
@@ -115,34 +66,28 @@ PlayerStates.Walk = {
 		elseif Input:is_action_pressed("ALTERNATE") then
 			self:switchState(PlayerStates.Run)
 			return;
-		elseif not attemptMovement() then
+		elseif not PlayerMethods.attemptMovement() then
 				self:switchState(PlayerStates.Idle)
 			return;
 		end;
 	end;
 
 	Physics_Update = function (self, dt)
-		-- make this a function so that run state can use it too... later
-		self.direction = Input:get_vector("MOVE_LEFT", "MOVE_RIGHT", "MOVE_FORWARD", "MOVE_BACKWARD"):normalized()
-		self.velocity = self.Camera.global_transform.basis * Vector3(self.direction.x, 0, self.direction.y) * self.move_speed
-		if self.velocity:length() > 0 then
-		self.Model.rotation = Vector3(self.rotation.x, atan2(self.velocity.x, self.velocity.z), self.rotation.z)
-		end
-		self:move_and_slide()
-		allowMouseLockToggle()
+		PlayerMethods.move(self);
+		PlayerMethods.allowMenu()
 	end;
 }
 
 PlayerStates.Run = {
 	Enter = function (self)
-		self.move_speed = 16
-		loopAnimation(self, "Run")
+		self.move_speed = 20
+		GenericMethods.loopAnimation(self, "Run")
 		return;
 	end;
 
 	Exit = function (self)
 		self.move_speed = nil;
-		stopAnimation(self)
+		GenericMethods.stopAnimation(self)
 		return;
 	end;
 
@@ -150,7 +95,7 @@ PlayerStates.Run = {
 	end;
 
 	Update = function (self)
-		if not Input:is_action_pressed("ALTERNATE") and not attemptMovement() or not Input:is_action_pressed("ALTERNATE") then
+		if not Input:is_action_pressed("ALTERNATE") and not PlayerMethods.attemptMovement() or not Input:is_action_pressed("ALTERNATE") then
 			self:switchState(PlayerStates.Idle)
 			return;
 		elseif Input:is_action_pressed("JUMP") then
@@ -163,13 +108,7 @@ PlayerStates.Run = {
 	end;
 
 	Physics_Update = function (self)
-				self.direction = Input:get_vector("MOVE_LEFT", "MOVE_RIGHT", "MOVE_FORWARD", "MOVE_BACKWARD"):normalized()
-		self.velocity = self.Camera.global_transform.basis * Vector3(self.direction.x, 0, self.direction.y) * self.move_speed
-		if self.velocity:length() > 0 then
-		self.Model.rotation = Vector3(self.rotation.x, atan2(self.velocity.x, self.velocity.z), self.rotation.z)
-		end
-		self:move_and_slide()
-		allowMouseLockToggle()
+		PlayerMethods.move(self)
 	end;
 }
 
@@ -180,7 +119,7 @@ PlayerStates.Jump = {
 		self.max_jump_strength = 300;
 		self.velocity = Vector3(self.velocity.x, self.minimum_jump_strength, self.velocity.z)
 		GlobalVariables.global_interact = false;
-		playAnimation(self, "Jump")
+		GenericMethods.playAnimation(self, "Jump")
 		return;
 	end;
 
@@ -188,7 +127,7 @@ PlayerStates.Jump = {
 		self.gravity = nil;
 		self.minimum_jump_strength = nil;
 		self.max_jump_strength = nil;
-		stopAnimation(self)
+		GenericMethods.stopAnimation(self)
 		return;
 	end;
 
@@ -204,12 +143,7 @@ PlayerStates.Jump = {
 	end;
 
 	Physics_Update = function (self, dt)
-		if Input:is_action_pressed("JUMP") and self.velocity.y < self.max_jump_strength then
-			self.velocity = Vector3(self.velocity.x, self.velocity.y + (self.max_jump_strength / 5) * dt, self.velocity.z)
-		end;
-
-		self.velocity = Vector3(self.velocity.x, self.velocity.y - self.gravity * dt, self.velocity.z)
-		self:move_and_slide()
+		PlayerMethods.jump(self, dt)
 	end;
 }
 
@@ -219,8 +153,8 @@ PlayerStates.Fall = {
 		self.SoundController.volume_db = -30.00;
 		self.gravity = GlobalVariables.gravity;
 		GlobalVariables.global_interact = false;
-		playSound(self, fall_sound)
-		loopAnimation(self, "Fall")
+		GenericMethods.playSound(self, fall_sound);
+		GenericMethods.playAnimation(self, "Fall")
 		return;
 	end;
 
@@ -228,7 +162,7 @@ PlayerStates.Fall = {
 		self.gravity = nil;
 		self.velocity = Vector3.ZERO
 		GlobalVariables.global_interact = true
-		stopAnimation(self)
+		GenericMethods.stopAnimation(self)
 		return;
 	end;
 
@@ -244,8 +178,7 @@ PlayerStates.Fall = {
 	end;
 
 	Physics_Update = function (self, dt)
-		self.velocity = Vector3(self.velocity.x, self.velocity.y - self.gravity * dt, self.velocity.z)
-		self:move_and_slide()
+		GenericMethods.fall(self, dt)
 	end;
 }
 

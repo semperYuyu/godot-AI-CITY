@@ -1,4 +1,4 @@
-local InteractableStates = {}
+local InteractableStates = {};
 
 InteractableStates.Idle = {
 	Enter = function(self)
@@ -29,7 +29,6 @@ InteractableStates.Idle = {
 InteractableStates.Interactable = {
 	Enter = function(self)
 		self.interacted = false
-		self.cooldown = 1
 		return;
 	end;
 

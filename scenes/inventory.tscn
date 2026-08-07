@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://83ovys0j3ja4"]
+
+[ext_resource type="Script" uid="uid://de7l0m4104nsl" path="res://scripts/inventory.lua" id="1_qw0r6"]
+
+[node name="Inventory" type="Node" unique_id=191584908]
+script = ExtResource("1_qw0r6")

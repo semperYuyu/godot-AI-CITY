@@ -1,9 +1,17 @@
 local global_variables = {
 	extends = Node;
 	global_interact = true;
+	menu_open = false;
 	gravity = 100;
-	mouse_sensitivity = 0.2 / 25; -- max should be 0.2, change 1 with a slider value that would be adjusted in menu
-	interacted = {} -- array of all interacted with items in each individual room ; this needs to be reset on room exit
+	mouse_sensitivity = 0.2 / 25; -- max should be 1, allow to be changed via slider
+	interacted = {}; -- array of all interacted with items in each individual room ; this needs to be reset on room exit
+	settings = {};
+	-- store inventory data in JSON and settings in ConfigFile
+
+	-- signals
+	interaction_done = signal("spawner");
+	-- signals
+
 }
 
 local function find_module(dir, module, is_root_dir)
@@ -34,7 +42,7 @@ local function find_module(dir, module, is_root_dir)
 		end;
 
 		return nil;
-end
+end;
 
 local function load_module(module)
 	local static_path = 'res://scripts/module_scripts'
@@ -44,11 +52,13 @@ local function load_module(module)
 	local file_content = file:get_as_text()
 	file:close()
 	return load(file_content)
-end
+end;
 
 
 function global_variables:_ready()
 	table.insert(package.searchers, 1, load_module)
-end
+	local GenericMethods = require("GenericMethods")
+	GenericMethods.toggleMouseLock()
+end;
 
-return global_variables
+return global_variables;

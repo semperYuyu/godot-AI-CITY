@@ -4,10 +4,10 @@ local interact_area = {
 
 function interact_area:_ready()
 	local InteractableStateController = require("InteractableStateController")
-	local InteractableFunctions = require("InteractableFunctions")
+	local InteractableMethods = require("InteractableMethods")
 	local first = {"house", "...", ":D"}
 	local second = {"meow meow meow"}
-	InteractableStateController.new(self, "INTERACT", false, function() InteractableFunctions.spawnTextBox(first, second) end)
+	InteractableStateController.new(self, "INTERACT", false, function() InteractableMethods.spawnTextBox(self, first, second) end)
 end;
 
 function interact_area:_input(event)

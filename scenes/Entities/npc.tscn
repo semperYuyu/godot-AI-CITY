@@ -1,12 +1,15 @@
 [gd_scene format=3 uid="uid://c614my0pbdqlx"]
 
 [ext_resource type="Script" uid="uid://bpqc5iq5t4gmo" path="res://scripts/npc.lua" id="1_ofqxs"]
+[ext_resource type="Script" uid="uid://dyuubffk3twwh" path="res://scripts/NPCInteractArea.lua" id="2_4sku1"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_tcuxl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nh2m4"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ofqxs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ofqxs"]
 
 [node name="NPC" type="CharacterBody3D" unique_id=418314309]
 collision_layer = 4
@@ -26,3 +29,11 @@ collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerDetectArea" unique_id=1550538907]
 shape = SubResource("SphereShape3D_ofqxs")
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=745956718]
+script = ExtResource("2_4sku1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=1924263119]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+shape = SubResource("BoxShape3D_ofqxs")
+debug_color = Color(0.96125656, 0, 0.5141353, 0.41960785)

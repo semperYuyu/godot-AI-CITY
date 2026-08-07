@@ -2,17 +2,7 @@ local NPCStates = {
 	extends = Node,
 }
 
-local function randomTime(maxTime)
-	local rng = RandomNumberGenerator:new()
-	rng:randomize()
-	return rng:randi_range(1, maxTime)
-end;
-
-local function randomAngle(maxDegrees)
-	local rng = RandomNumberGenerator:new()
-	rng:randomize()
-	return math.rad(rng:randi_range(1, maxDegrees))
-end;
+local GenericMethods = require("GenericMethods")
 
 local function distanceToPlayer(NPC)
 	local player_position = Vector3(NPC.target.global_position.x, 0, NPC.target.global_position.z)
@@ -21,14 +11,12 @@ end;
 
 NPCStates.Idle = {
 	Enter = function (self)
-		-- print(self.name .. " is now idle")
 		self.maxIdleTime = 4;
-		self.currentIdleTime = randomTime(self.maxIdleTime);
+		self.currentIdleTime = GenericMethods.randomNumber(self.maxIdleTime);
 		return;
 	end;
 
 	Exit = function (self)
-		-- print(self.name .. ' is exiting idle...')
 		self.idleTimeSet = nil;
 		self.currentIdleTime = nil;
 		self.maxIdleTime = nil;
@@ -36,13 +24,9 @@ NPCStates.Idle = {
 	end;
 
 	Input = function(self, event)
-
 	end;
 
 	Update = function (self, dt)
-		if not dt then
-			error("pass dt from _process into self:process() function");
-		end;
 
 		if not self:is_on_floor() then
 			self:switchState(NPCStates.Fall)
@@ -55,8 +39,7 @@ NPCStates.Idle = {
 		end;
 
 		if self.currentIdleTime <= 0 then
-			-- transition to walk
-			self:switchState(NPCStates.Walk)
+			self:switchState(NPCStates.IdleWalk)
 			return;
 		end;
 
@@ -68,19 +51,16 @@ NPCStates.Idle = {
 	end;
 }
 
-NPCStates.Walk = {
+NPCStates.IdleWalk = {
 	Enter = function (self)
-		-- print(self.name .. " is now walking")
-		self.rotation = Vector3(0, randomAngle(360), 0);
+		self.rotation = Vector3(0, GenericMethods.randomAngle(360), 0);
 		self.speed = 8;
 		self.maxWalkTime = 5;
-		self.currentWalkTime = randomTime(self.maxWalkTime)
+		self.currentWalkTime = GenericMethods.randomNumber(self.maxWalkTime)
 		return;
 	end;
 
 	Exit = function (self)
-		-- print(self.name .. ' is exiting walk')
-		-- keep rotation as it is
 		self.speed = nil;
 		self.maxWalkTime = nil;
 		self.currentWalkTime = nil;
@@ -92,9 +72,6 @@ NPCStates.Walk = {
 	end;
 
 	Update = function (self, dt)
-		if not dt then
-			error("pass dt from _process into self:process() function")
-		end;
 
 		if not self:is_on_floor() then
 			self:switchState(NPCStates.Fall)
@@ -111,8 +88,6 @@ NPCStates.Walk = {
 	end;
 
 	Physics_Update = function (self, dt)
-		-- make sure npc is CharacterBody3D otherwise move_and_slide wont work
-		-- dont add gravity here, add a fall state
 		self.velocity = self.global_transform.basis * Vector3(0, 0, -self.speed)
 		self:move_and_slide()
 	end;
@@ -120,14 +95,12 @@ NPCStates.Walk = {
 
 NPCStates.Follow = {
 	Enter = function (self)
-		-- print(self.name .. " is following player")
 		self.speed = 10;
 		self.stoppingDistance = 4;
 		return;
 	end;
 
 	Exit = function (self)
-		-- print('aw they left')
 		self.direction = nil;
 		self.speed = nil;
 		self.stoppingDistance = nil;
@@ -162,7 +135,6 @@ NPCStates.Follow = {
 
 NPCStates.Fall = {
 	Enter = function (self)
-		-- print(self.name .. " is falling D:")
 		self.gravity = GlobalVariables.gravity;
 		return;
 	end;
@@ -186,8 +158,7 @@ NPCStates.Fall = {
 	end;
 
 	Physics_Update = function (self, dt)
-		self.velocity = Vector3(self.velocity.x, self.velocity.y - self.gravity * dt, self.velocity.z)
-		self:move_and_slide()
+		GenericMethods.fall(self, dt)
 	end;
 }
 

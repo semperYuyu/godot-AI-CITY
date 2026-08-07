@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://c4j4xl843xudy"]
+
+[node name="Inventory" type="ColorRect" unique_id=682798686]
+anchors_preset = -1
+anchor_left = 0.38500002
+anchor_top = 0.035
+anchor_right = 0.97700006
+anchor_bottom = 0.96500003
+offset_left = 0.47998047
+offset_top = 0.3199997
+offset_right = -0.5040283
+offset_bottom = -0.32000732
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CNSUM" type="Button" parent="." unique_id=1668683673]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07300001
+anchor_top = 0.07
+anchor_right = 0.275
+anchor_bottom = 0.16600001
+offset_left = 0.28699493
+offset_top = -0.13999939
+offset_right = -0.27500916
+offset_bottom = 0.067993164
+theme_override_font_sizes/font_size = 30
+text = "CNSUM"
+
+[node name="EQUIP" type="Button" parent="." unique_id=1680059782]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.39900002
+anchor_top = 0.07
+anchor_right = 0.601
+anchor_bottom = 0.16600001
+offset_left = 0.28097534
+offset_top = -0.13999939
+offset_right = -0.28100586
+offset_bottom = 0.067993164
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 30
+text = "EQUIP"
+
+[node name="KEYS" type="Button" parent="." unique_id=898335771]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.725
+anchor_top = 0.07
+anchor_right = 0.92700005
+anchor_bottom = 0.16600001
+offset_left = 0.2749939
+offset_top = -0.13999939
+offset_right = -0.28704834
+offset_bottom = 0.067993164
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 30
+text = "KEYS"
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=2116981227]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.074
+anchor_top = 0.238
+anchor_right = 0.92600006
+anchor_bottom = 0.93700004
+offset_left = -0.144001
+offset_top = -0.27600098
+offset_right = 0.14398193
+offset_bottom = -0.074035645
+grow_horizontal = 2
+grow_vertical = 2
