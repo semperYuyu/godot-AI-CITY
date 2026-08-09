@@ -50,7 +50,7 @@ TextBoxMethods.endInteraction = function(ControlNode)
 	GlobalVariables.global_interact = true
 	GlobalVariables:get_node("InteractCooldown"):start()
 
-	GlobalVariables.interaction_done:emit(ControlNode.spawner)
+	GlobalVariables.interaction_done:emit(ControlNode.spawner_id)
 
 	function ControlNode:test()
 		GlobalVariables.global_interact = true

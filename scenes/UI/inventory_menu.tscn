@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://c4j4xl843xudy"]
 
-[node name="Inventory" type="ColorRect" unique_id=682798686]
+[ext_resource type="Script" uid="uid://ch8diiexokamp" path="res://scripts/ItemDisplay.lua" id="1_qtyf2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fnxws"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+
+[node name="Inventory" type="Panel" unique_id=1298376680]
 anchors_preset = -1
 anchor_left = 0.38500002
 anchor_top = 0.035
@@ -11,7 +20,7 @@ offset_top = 0.3199997
 offset_right = -0.5040283
 offset_bottom = -0.32000732
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_fnxws")
 
 [node name="CNSUM" type="Button" parent="." unique_id=1668683673]
 layout_mode = 1
@@ -57,7 +66,7 @@ grow_horizontal = 0
 theme_override_font_sizes/font_size = 30
 text = "KEYS"
 
-[node name="GridContainer" type="GridContainer" parent="." unique_id=2116981227]
+[node name="ItemDisplay" type="GridContainer" parent="." unique_id=2116981227]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.074
@@ -67,6 +76,12 @@ anchor_bottom = 0.93700004
 offset_left = -0.144001
 offset_top = -0.27600098
 offset_right = 0.14398193
-offset_bottom = -0.074035645
+offset_bottom = -10.074036
 grow_horizontal = 2
 grow_vertical = 2
+columns = 4
+script = ExtResource("1_qtyf2")
+
+[connection signal="pressed" from="CNSUM" to="ItemDisplay" method="_on_cnsum_pressed"]
+[connection signal="pressed" from="EQUIP" to="ItemDisplay" method="_on_equip_pressed"]
+[connection signal="pressed" from="KEYS" to="ItemDisplay" method="_on_keys_pressed"]

@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b05q6xxalptr8"]
+
+[node name="InventoryItem" type="Button" unique_id=254013343]
+anchors_preset = -1
+anchor_right = 0.347
+anchor_bottom = 0.30900002
+offset_right = 0.25598145
+offset_bottom = -0.23200989
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 30

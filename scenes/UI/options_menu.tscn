@@ -2,6 +2,13 @@
 
 [ext_resource type="Script" uid="uid://cnil8ctiyple2" path="res://scripts/options_menu.lua" id="1_m3vow"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m3vow"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 20
+border_width_top = 20
+border_width_right = 20
+border_width_bottom = 20
+
 [node name="OptionsMenu" type="Control" unique_id=1807541544]
 layout_mode = 3
 anchors_preset = 15
@@ -11,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m3vow")
 
-[node name="OptionContainer" type="ColorRect" parent="." unique_id=2139078176]
+[node name="OptionContainer" type="Panel" parent="." unique_id=585373676]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.024
@@ -23,7 +30,7 @@ offset_top = 0.3199997
 offset_right = -0.024017334
 offset_bottom = -0.32000732
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_m3vow")
 
 [node name="InventoryButton" type="Button" parent="OptionContainer" unique_id=1823377929]
 layout_mode = 1

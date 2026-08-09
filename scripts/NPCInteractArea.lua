@@ -1,5 +1,6 @@
 local NPCInteractArea = {
 	extends = Area3D,
+	item_given = false;
 }
 
 function NPCInteractArea:_ready()
@@ -15,9 +16,11 @@ function NPCInteractArea:_ready()
 		-- self necessary so i can track who spawned the textbox
 		end)
 
-	GlobalVariables.interaction_done:connect(Callable(function(spawner_name)
-			Inventory:addConsumable(Consumables.Bread, spawner_name, self.name)
-	end), Object.CONNECT_ONE_SHOT)
+	GlobalVariables.interaction_done:connect(Callable(function(spawner_id)
+			if not self.item_given then
+				Inventory:addConsumable(Consumables.Bread, spawner_id, self)
+			end
+	end))
 end
 
 function NPCInteractArea:_input(event)

@@ -16,9 +16,8 @@ InteractableMethods.spawnTextBox = function(SpawningNode, primary_dialogue, seco
   if not SpawningNode then
     error([[You need to pass the node calling this function as the first parameter, otherwise dialogue will
     get VERY messed up]])
-    -- i should really throw an error
   end
-  TextBox.spawner = SpawningNode.name;
+  TextBox.spawner_id = SpawningNode:get_instance_id();
 
   TextBox.total_dialogue = primary_dialogue;
   TextBox.alternate_dialogue = secondary_dialogue or primary_dialogue;

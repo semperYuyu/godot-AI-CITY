@@ -22,16 +22,17 @@ end;
 
 PlayerMethods.allowMenu = function ()
 
-	if Input:is_action_just_pressed("MENU") then
+		if Input:is_action_just_pressed("MENU") then
 			local Scene_OptionsMenu = ResourceLoader:load("uid://bgn8kmy02xafg");
 			local Array_Menus	 = GlobalVariables:get_node("/root/Environment/UI/Menus");
 			local OptionsMenu = Scene_OptionsMenu:instantiate();
 
-			if not GlobalVariables.menu_open then
+			if not GlobalVariables.menu_open and GlobalVariables.global_interact then
 				GlobalVariables.menu_open = true;
 				Array_Menus:add_child(OptionsMenu)
 				GenericMethods.toggleMouseLock()
-			else
+			elseif GlobalVariables.menu_open then
+
 				local last_child = Array_Menus:get_child(Array_Menus:get_child_count() - 1)
 				Array_Menus:remove_child(last_child)
 				last_child:queue_free()
