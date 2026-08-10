@@ -35,7 +35,7 @@ function NPCInteractArea:_ready()
 -- 				Inventory:addKeyItem(KeyItems.API_Key, spawner_id, self);
 -- 			end
 -- 	end))
--- end
+end
 
 function NPCInteractArea:_input(event)
 	self:input(event)
