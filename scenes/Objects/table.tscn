@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://7wab3iyhp1fh"]
 
 [ext_resource type="PackedScene" uid="uid://c1j7h24sl3i6c" path="res://models/Table.glb" id="1_bmpgw"]
+[ext_resource type="Script" uid="uid://c0vcw757ff5qk" path="res://scripts/TableInteractArea.lua" id="2_o3aus"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oo0i2"]
 size = Vector3(7.657242, 2.0170898, 2.7422333)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_16q3h"]
+size = Vector3(2.5004883, 2.7021484, 1.5892944)
 
 [node name="Table" type="StaticBody3D" unique_id=637863804]
 collision_mask = 6
@@ -14,3 +18,13 @@ collision_mask = 6
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0043115616, 0.9519203, -0.017616272)
 shape = SubResource("BoxShape3D_oo0i2")
 debug_color = Color(0.97319657, 0, 0.43906176, 0.41960785)
+
+[node name="TableInteractArea" type="Area3D" parent="." unique_id=1449525682]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("2_o3aus")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TableInteractArea" unique_id=544246596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.020606518, 0.8510742, 2.185601)
+shape = SubResource("BoxShape3D_16q3h")
+debug_color = Color(0, 0.6360636, 0.41343206, 0.41960785)
