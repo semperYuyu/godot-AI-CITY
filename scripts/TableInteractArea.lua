@@ -3,7 +3,6 @@ local TableInteractArea = {
 }
 
 function TableInteractArea:_ready()
-	print('omg')
 	local InteractableStateController = require("InteractableStateController")
 	local InteractableMethods = require("InteractableMethods")
 	local Equippables = require("Equippables");
@@ -23,20 +22,20 @@ function TableInteractArea:_ready()
 		-- self necessary so i can track who spawned the textbox
 		end)
 
-	GlobalVariables.interaction_done:connect(Callable(function(spawner_id)
+	GlobalVariables:upon_completion(self, function()
 		-- this is here so that it runs at the END of the textbox instead of during it
 				for _, Item in pairs(Consumables) do
-					Inventory:addConsumable(Item, spawner_id, self)
+					Inventory:addConsumable(Item);
 				end
 
 				for _, Item in pairs(Equippables) do
-					Inventory:addEquippable(Item, spawner_id, self)
+					Inventory:addEquippable(Item);
 				end
 
 				for _, Item in pairs(KeyItems) do
-					Inventory:addKeyItem(Item, spawner_id, self)
+					Inventory:addKeyItem(Item);
 				end
-	end))
+	end, true)
 end
 
 function TableInteractArea:_input(event)

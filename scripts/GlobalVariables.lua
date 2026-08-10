@@ -1,9 +1,10 @@
-local global_variables = {
+local GlobalVariables = {
 	extends = Node;
 	global_interact = true;
 	menu_open = false;
 	gravity = 100;
 	mouse_sensitivity = 0.2 / 25; -- max should be 1, allow to be changed via slider
+	await_completion = {};
 	interacted = {}; -- array of all interacted with items in each individual room ; this needs to be reset on room exit
 	settings = {};
 	-- store inventory data in JSON and settings in ConfigFile
@@ -54,11 +55,32 @@ local function load_module(module)
 	return load(file_content)
 end;
 
+function GlobalVariables:upon_completion(spawner, callback, not_one_shot)
+	local spawner_id = spawner:get_instance_id();
+	self.await_completion[spawner_id] = callback;
 
-function global_variables:_ready()
+	if not not_one_shot then
+		self.await_completion[spawner_id .. "_one_shot"] = "-mfd-";
+	end
+end;
+
+
+function GlobalVariables:_ready()
 	table.insert(package.searchers, 1, load_module)
 	local GenericMethods = require("GenericMethods")
 	GenericMethods.toggleMouseLock()
+
+	self.interaction_done:connect(Callable(function(spawner_id)
+	local callback = GlobalVariables.await_completion[spawner_id]
+
+	if callback then
+		callback()
+		if self.await_completion[spawner_id .. "_one_shot"] then
+			GlobalVariables.await_completion[spawner_id] = nil;
+		end
+	end;
+
+end))
 end;
 
-return global_variables;
+return GlobalVariables;

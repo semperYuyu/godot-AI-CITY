@@ -29,7 +29,6 @@ InteractableStates.Idle = {
 InteractableStates.Interactable = {
 	Enter = function(self)
 		self.interacted = false
-		print(self, "can be interacted with now")
 		return;
 	end;
 

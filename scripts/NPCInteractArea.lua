@@ -27,14 +27,12 @@ function NPCInteractArea:_ready()
 		-- self necessary so i can track who spawned the textbox
 		end)
 
--- 	GlobalVariables.interaction_done:connect(Callable(function(spawner_id)
--- 		-- this is here so that it runs at the END of the textbox instead of during it
--- 			if not self.item_given then
--- 				Inventory:addConsumable(Consumables.Fish, spawner_id, self);
--- 				Inventory:addEquippable(Equippables.Stick, spawner_id, self);
--- 				Inventory:addKeyItem(KeyItems.API_Key, spawner_id, self);
--- 			end
--- 	end))
+	GlobalVariables:upon_completion(self, function()
+		-- this is here so that it runs at the END of the textbox instead of during it
+				Inventory:addConsumable(Consumables.Fish);
+				Inventory:addEquippable(Equippables.Stick);
+				Inventory:addKeyItem(KeyItems.API_Key);
+	end)
 end
 
 function NPCInteractArea:_input(event)
