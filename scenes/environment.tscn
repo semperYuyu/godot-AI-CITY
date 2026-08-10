@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dsu4i8u4km8uy" path="res://scenes/Entities/player.tscn" id="1_bc5iu"]
 [ext_resource type="PackedScene" uid="uid://ca7fpmjpb0pkr" path="res://scenes/Objects/wall.tscn" id="2_fm4en"]
 [ext_resource type="PackedScene" uid="uid://cwdwyefipbpcb" path="res://scenes/Objects/house.tscn" id="3_d5dl1"]
+[ext_resource type="PackedScene" uid="uid://7wab3iyhp1fh" path="res://scenes/Objects/table.tscn" id="4_0psjf"]
 [ext_resource type="PackedScene" uid="uid://c614my0pbdqlx" path="res://scenes/Entities/npc.tscn" id="4_hlc4h"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bc5iu"]
@@ -57,10 +58,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.017676175, 41.725082, 975.
 [node name="Wall2" parent="Walls" unique_id=970676955 instance=ExtResource("2_fm4en")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016198337, 29.905739, -976.7619)
 
-[node name="Houses" type="Node3D" parent="." unique_id=1521170830]
+[node name="Objects" type="Node3D" parent="." unique_id=1521170830]
 
-[node name="House" parent="Houses" unique_id=2041354721 instance=ExtResource("3_d5dl1")]
+[node name="House" parent="Objects" unique_id=2041354721 instance=ExtResource("3_d5dl1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.82458, 14.972355, -28.494785)
+
+[node name="Table" parent="Objects" unique_id=1749061345 instance=ExtResource("4_0psjf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6082683, -65.70448)
 
 [node name="NPCs" type="Node3D" parent="." unique_id=344379041]
 

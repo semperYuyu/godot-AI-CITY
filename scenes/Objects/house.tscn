@@ -55,3 +55,4 @@ shape = SubResource("ConcavePolygonShape3D_nkyfa")
 
 [node name="InteractArea" parent="." unique_id=2032948242 instance=ExtResource("2_nkyfa")]
 transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, -10.02885, -16.032364)
+collision_mask = 2

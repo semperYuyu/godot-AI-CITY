@@ -12,7 +12,7 @@ collision_mask = 13
 script = ExtResource("1_3vyb7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=963873266]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 1.1723824, -0.053227127)
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 1.1723824, -0.014239013)
 shape = SubResource("CapsuleShape3D_3vyb7")
 debug_color = Color(0.9475748, 5.2943824e-06, 0.5847704, 0.41960785)
 

@@ -1,11 +1,23 @@
 [gd_scene format=3 uid="uid://b05q6xxalptr8"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mu86f"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
 [node name="InventoryItem" type="Button" unique_id=254013343]
 anchors_preset = -1
-anchor_right = 0.347
-anchor_bottom = 0.30900002
-offset_right = 0.25598145
-offset_bottom = -0.23200989
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 30
+anchor_right = 0.781
+anchor_bottom = 0.694
+offset_right = 0.28796387
+offset_bottom = 0.28799438
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 80
+theme_override_styles/normal = SubResource("StyleBoxFlat_mu86f")
+text = "meow"

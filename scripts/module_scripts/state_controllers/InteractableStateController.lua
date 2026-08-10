@@ -9,14 +9,17 @@ InteractableStateController.new = function(AreaNode, Type, Destroy, Callback)
 		error("Interactable .new() takes either \'INTERACT\' or \'TOUCH\' as second parameter for type of interaction\n\'INTERACT\' = Interact key pressed, \'TOUCH\' = Interact area entered")
 	elseif type(Destroy) ~= "boolean" then
 		error("Interactable .new() takes a boolean as its third parameter\ntrue - destroy on interact / false - dont destroy on interact")
-	elseif not Callback then
+	elseif type(Callback) ~= "function" then
 		error("Interactable .new() takes a function to be executed on interaction as its fourth parameter");
 	end;
-	
-	AreaNode:connect("body_entered", Callable(function() AreaNode.entered = true end))
-	AreaNode:connect("body_exited", Callable(function() AreaNode.entered = false end))
+
+	AreaNode:connect("body_entered", Callable(function() AreaNode.entered = true end));
+	AreaNode:connect("body_exited", Callable(function() AreaNode.entered = false end));
+	-- maybe set mask in code
+	AreaNode.collision_layer = 8; -- layer index 4
+	AreaNode.collision_mask = 2; -- mask index 2
 	AreaNode.Type = Type;
-	AreaNode.Destroy = Destroy
+	AreaNode.Destroy = Destroy;
 	AreaNode.Callback = Callback;
 	StateController.new(AreaNode, InteractableStates.Idle);
 end;

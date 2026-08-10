@@ -12,7 +12,7 @@ InteractableMethods.spawnTextBox = function(SpawningNode, primary_dialogue, seco
   local Scene_TextBox = ResourceLoader:load("uid://c2ssllmammc33")
   local Array_TextBoxes = GlobalVariables:get_node("/root/Environment/UI/TextBoxes")
   local TextBox = Scene_TextBox:instantiate()
-
+  print("SpawningNode", SpawningNode)
   if not SpawningNode then
     error([[You need to pass the node calling this function as the first parameter, otherwise dialogue will
     get VERY messed up]])

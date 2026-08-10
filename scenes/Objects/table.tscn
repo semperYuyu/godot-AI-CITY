@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://7wab3iyhp1fh"]
+
+[ext_resource type="PackedScene" uid="uid://c1j7h24sl3i6c" path="res://models/Table.glb" id="1_bmpgw"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oo0i2"]
+size = Vector3(7.657242, 2.0170898, 2.7422333)
+
+[node name="Table" type="StaticBody3D" unique_id=637863804]
+collision_mask = 6
+
+[node name="Table2" parent="." unique_id=2013402599 instance=ExtResource("1_bmpgw")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1756742144]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0043115616, 0.9519203, -0.017616272)
+shape = SubResource("BoxShape3D_oo0i2")
+debug_color = Color(0.97319657, 0, 0.43906176, 0.41960785)
