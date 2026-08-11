@@ -10,6 +10,7 @@ NPCStateController.new = function(NPCNode)
 	local PlayerDetectArea = NPCNode:get_node("PlayerDetectArea")
 	PlayerDetectArea:connect("body_entered", Callable(function(body) NPCNode.target = body end))
 	PlayerDetectArea:connect("body_exited", Callable(function() NPCNode.target = nil end))
+	NPCNode.Model = NPCNode:get_node("Model")
 	StateController.new(NPCNode, NPCStates.Idle);
 end;
 

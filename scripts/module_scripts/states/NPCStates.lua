@@ -13,6 +13,7 @@ NPCStates.Idle = {
 	Enter = function (self)
 		self.maxIdleTime = 4;
 		self.currentIdleTime = GenericMethods.randomNumber(self.maxIdleTime);
+		GenericMethods.loopAnimation(self, "Idle");
 		return;
 	end;
 
@@ -20,6 +21,7 @@ NPCStates.Idle = {
 		self.idleTimeSet = nil;
 		self.currentIdleTime = nil;
 		self.maxIdleTime = nil;
+		GenericMethods.stopAnimation(self)
 		return;
 	end;
 
@@ -57,6 +59,7 @@ NPCStates.IdleWalk = {
 		self.speed = 8;
 		self.maxWalkTime = 5;
 		self.currentWalkTime = GenericMethods.randomNumber(self.maxWalkTime)
+		GenericMethods.loopAnimation(self, "Walk")
 		return;
 	end;
 
@@ -64,6 +67,7 @@ NPCStates.IdleWalk = {
 		self.speed = nil;
 		self.maxWalkTime = nil;
 		self.currentWalkTime = nil;
+		GenericMethods.stopAnimation(self)
 		return;
 	end;
 
@@ -95,7 +99,7 @@ NPCStates.IdleWalk = {
 
 NPCStates.Follow = {
 	Enter = function (self)
-		self.speed = 10;
+		self.speed = 7;
 		self.stoppingDistance = 4;
 		return;
 	end;
@@ -104,6 +108,7 @@ NPCStates.Follow = {
 		self.direction = nil;
 		self.speed = nil;
 		self.stoppingDistance = nil;
+		GenericMethods.stopAnimation(self)
 		return;
 	end;
 
@@ -127,15 +132,21 @@ NPCStates.Follow = {
 		self:look_at(Vector3(self.target.position.x, self.position.y, self.target.position.z)) -- looks at player x and z, ignores player y so it doesnt FLY
 
 		if distanceToPlayer(self) > self.stoppingDistance then
+			GenericMethods.loopAnimation(self, "Walk")
 			self.velocity = self.global_transform.basis * Vector3(0, 0, -self.speed)
 			self:move_and_slide()
+		else
+			GenericMethods.loopAnimation(self, "Idle")
 		end
+
+
 	end;
 }
 
 NPCStates.Fall = {
 	Enter = function (self)
 		self.gravity = GlobalVariables.gravity;
+		GenericMethods.loopAnimation(self, "Fall")
 		return;
 	end;
 
@@ -143,6 +154,7 @@ NPCStates.Fall = {
 		-- print(self.name .. " is no longer falling :D")
 		self.gravity = nil;
 		self.velocity = Vector3(self.velocity.x, 0, self.velocity.z)
+		GenericMethods.stopAnimation(self)
 		return;
 	end;
 
