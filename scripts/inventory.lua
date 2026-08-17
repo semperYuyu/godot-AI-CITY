@@ -39,14 +39,32 @@ Inventory.removeEquippable = function()
 
 end;
 
-Inventory.useConsumable = function()
+Inventory.Consume = function()
 
 end;
 
-Inventory.useEquippable = function()
+Inventory.Equip = function(self, Item)
+	-- i gotta find a way to not need to pass self...
+	local Equip_Spots = {
+		Head = {
+			path = "Head_EQP_Spot/Head_EQP_Mesh";
+			position = Vector3(0.014, -1.512, 0.002);
+		};
+
+		Hand_Right = {
+			path = "Hand_R_EQP_Spot/Hand_R_EQP_Mesh";
+			position = Vector3(-0.073, 0.618, 0.42);
+		};
+	}
+
+	local equip_placement = Equip_Spots[Item.placement]
+	local Scene_Item = ResourceLoader:load(Item.mesh_path)
+	local Player_Equip_Spot = GlobalVariables:get_node("/root/Environment/Player/Model/Armature/Skeleton3D/" .. equip_placement.path)
+	local Equip_Item = Scene_Item:instantiate()
+	Equip_Item.position = equip_placement.position
+	Player_Equip_Spot:add_child(Equip_Item)
 
 end;
 
 
 return Inventory;
-

@@ -3,6 +3,11 @@ local options_menu = {
 }
 
 function options_menu:_ready()
+	local container = self:get_node("OptionContainer")
+	local container_pos = container.position
+	container.position = Vector2(container_pos.x, 700)
+	local tween = container:create_tween()
+	tween:tween_property(container, "position", container_pos, 0.4):set_trans(Tween.TRANS_CIRC)
 end;
 
 function options_menu:_on_inventory_button_pressed()

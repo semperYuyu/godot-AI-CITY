@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bpqc5iq5t4gmo" path="res://scripts/npc.lua" id="1_ofqxs"]
 [ext_resource type="Script" uid="uid://dyuubffk3twwh" path="res://scripts/NPCInteractArea.lua" id="2_4sku1"]
-[ext_resource type="PackedScene" uid="uid://kikd2wqj32ox" path="res://models/Noelling.glb" id="3_pc7kh"]
+[ext_resource type="PackedScene" uid="uid://cl1u8d05pmm0l" path="res://models/JellyNoelling.glb" id="2_pc7kh"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_nh2m4"]
 
@@ -15,20 +15,8 @@ collision_layer = 4
 collision_mask = 7
 script = ExtResource("1_ofqxs")
 
-[node name="Model" parent="." unique_id=1088973054 instance=ExtResource("3_pc7kh")]
-transform = Transform3D(-0.55, 0, -4.8082526e-08, 0, 0.55, 0, 4.8082526e-08, 0, -0.55, 0, -0.99819493, 0)
-
-[node name="Skeleton3D" parent="Model/Armature" parent_id_path=PackedInt32Array(1088973054, 963586763) index="0" unique_id=1437364708]
-bones/0/position = Vector3(3.228585e-08, -0.5301083, -2.5201473e-08)
-bones/1/rotation = Quaternion(0.009652134, 0, 0, 0.9999534)
-bones/2/position = Vector3(0.32144308, 0.021382352, -0.11523159)
-bones/2/rotation = Quaternion(0.68745244, 0.13140355, -0.6577825, -0.27832443)
-bones/3/position = Vector3(0.3919161, 0.86293447, 0.14490013)
-bones/3/rotation = Quaternion(0.33002082, -0.24869901, -0.7272452, 0.5480416)
-bones/4/position = Vector3(-0.39191607, 0.8629344, -0.1333987)
-bones/4/rotation = Quaternion(0.79829586, -0.5010681, 0.022867069, -0.33336413)
-bones/5/position = Vector3(-0.33002582, -0.008342039, 0.09419296)
-bones/5/rotation = Quaternion(0.7222705, -0.10147398, -0.6695583, 0.14042881)
+[node name="Model" parent="." unique_id=1059092257 instance=ExtResource("2_pc7kh")]
+transform = Transform3D(-0.55, 0, -4.8082526e-08, 0, 0.55, 0, 4.8082526e-08, 0, -0.55, 0, -1.0228748, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=555628085]
 shape = SubResource("CapsuleShape3D_nh2m4")

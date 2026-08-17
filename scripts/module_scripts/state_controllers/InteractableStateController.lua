@@ -13,8 +13,14 @@ InteractableStateController.new = function(AreaNode, Type, Destroy, Callback)
 		error("Interactable .new() takes a function to be executed on interaction as its fourth parameter");
 	end;
 
-	AreaNode:connect("body_entered", Callable(function() AreaNode.entered = true end));
-	AreaNode:connect("body_exited", Callable(function() AreaNode.entered = false end));
+	AreaNode:connect("body_entered", Callable(function(interactor)
+		AreaNode.entered = true
+		AreaNode.interactor = interactor
+	end));
+	AreaNode:connect("body_exited", Callable(function()
+		AreaNode.entered = false
+		AreaNode.interactor = nil;
+		end));
 	-- maybe set mask in code
 	AreaNode.collision_layer = 8; -- layer index 4
 	AreaNode.collision_mask = 2; -- mask index 2

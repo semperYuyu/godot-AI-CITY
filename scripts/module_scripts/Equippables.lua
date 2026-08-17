@@ -2,14 +2,37 @@ local Equippables = {}
 
 local default_stats = {
 	name = "Broken Stick";
-	description = "a stick, snapped in half";
+	type = "Weapon";
+	placement = "Hand-Right";
+	description = "A stick, snapped in half";
 	dmg = 1;
+	def = 1;
+	mesh_path = "res://models/BrokenStick.glb";
 }
 
 Equippables.Stick = {
 	name =  "Stick";
+	type = "Weapon";
+	placement = "Hand_Right";
 	description = "a stick";
 	dmg = 2;
+	mesh_path = "res://models/Stick.glb";
+}
+
+Equippables.Hat = {
+	name = "Hat";
+	type = "Armour";
+	placement = "Head";
+	description = "a hat";
+	def = 2;
+	mesh_path = "res://models/Hat.glb";
+}
+
+Equippables.Umbrella = {
+	name = "Umbrella";
+	type = "Utility";
+	placement = "Hand_Right";
+	description = "an umbrella :D";
 }
 
 

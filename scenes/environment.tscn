@@ -76,3 +76,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8215914, 25.246777, -101.35
 [node name="TextBoxes" type="Node3D" parent="UI" unique_id=1589164431]
 
 [node name="Menus" type="Node3D" parent="UI" unique_id=1996885071]
+
+[editable path="Player"]
+[editable path="Player/Model"]

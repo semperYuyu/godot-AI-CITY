@@ -2,9 +2,10 @@
 
 [ext_resource type="Script" uid="uid://d004kvwynh6rl" path="res://scripts/player.lua" id="1_3vyb7"]
 [ext_resource type="PackedScene" uid="uid://dluoa05mxmapi" path="res://scenes/Objects/camera.tscn" id="2_r47wa"]
-[ext_resource type="PackedScene" uid="uid://cntargmqc0quq" path="res://models/JellyModel.glb" id="3_jqi8p"]
+[ext_resource type="PackedScene" uid="uid://kikd2wqj32ox" path="res://models/Noelling.glb" id="3_jqi8p"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3vyb7"]
+height = 1.7055664
 
 [node name="Player" type="CharacterBody3D" unique_id=855912040]
 collision_layer = 2
@@ -12,14 +13,28 @@ collision_mask = 13
 script = ExtResource("1_3vyb7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=963873266]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 1.1723824, -0.014239013)
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 1.0256051, -0.014239013)
 shape = SubResource("CapsuleShape3D_3vyb7")
 debug_color = Color(0.9475748, 5.2943824e-06, 0.5847704, 0.41960785)
 
 [node name="Camera" parent="." unique_id=1227405846 instance=ExtResource("2_r47wa")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013667941, 1.9480512, 0.66270775)
 
-[node name="Model" parent="." unique_id=442145290 instance=ExtResource("3_jqi8p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.06238377)
+[node name="Model" parent="." unique_id=804104882 instance=ExtResource("3_jqi8p")]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, 0, 0)
+
+[node name="Head_EQP_Spot" type="BoneAttachment3D" parent="Model/Armature/Skeleton3D" parent_id_path=PackedInt32Array(804104882, 1338637529) index="4" unique_id=1528373088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.228585e-08, 0.40558028, -2.5201473e-08)
+bone_name = "Head_2"
+bone_idx = 1
+
+[node name="Head_EQP_Mesh" type="MeshInstance3D" parent="Model/Armature/Skeleton3D/Head_EQP_Spot" unique_id=748711616]
+
+[node name="Hand_R_EQP_Spot" type="BoneAttachment3D" parent="Model/Armature/Skeleton3D" parent_id_path=PackedInt32Array(804104882, 1338637529) index="5" unique_id=911295639]
+transform = Transform3D(-0.27559835, -0.96127284, -2.2435998e-07, 0.9612728, -0.27559838, -1.3226744e-07, 6.531185e-08, -2.521238e-07, 1, -0.39191613, 0.26851475, 1.617564e-07)
+bone_name = "Arm.R"
+bone_idx = 5
+
+[node name="Hand_R_EQP_Mesh" type="MeshInstance3D" parent="Model/Armature/Skeleton3D/Hand_R_EQP_Spot" unique_id=1116337840]
 
 [editable path="Model"]
