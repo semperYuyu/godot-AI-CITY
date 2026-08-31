@@ -11,8 +11,6 @@ function TableInteractArea:_ready()
 
 	local first = {
 	"Spawning one of every item";
-	"Also a hat :D";
-	"And a stick!!";
 	}
 	local second =
 	{
@@ -37,9 +35,6 @@ function TableInteractArea:_ready()
 				for _, Item in pairs(KeyItems) do
 					Inventory:addKeyItem(Item);
 				end
-
-				Inventory:Equip(Equippables.Hat)
-				Inventory:Equip(Equippables.Stick)
 
 	end, true)
 end

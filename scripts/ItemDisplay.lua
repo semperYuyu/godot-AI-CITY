@@ -35,7 +35,7 @@ local function setDisplay(Grid, Table)
 
 		for _, Item in ipairs(tables[Table]) do
 			local InventoryItem = Scene_InventoryItem:instantiate()
-			InventoryItem.text = Item.name
+			InventoryItem.Item = Item;
 			Grid:add_child(InventoryItem)
 		end;
 	end;

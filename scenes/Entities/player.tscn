@@ -23,15 +23,27 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013667941, 1.9480512, 0.6
 [node name="Model" parent="." unique_id=804104882 instance=ExtResource("3_jqi8p")]
 transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, 0, 0)
 
-[node name="Head_EQP_Spot" type="BoneAttachment3D" parent="Model/Armature/Skeleton3D" parent_id_path=PackedInt32Array(804104882, 1338637529) index="4" unique_id=1528373088]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.228585e-08, 0.40558028, -2.5201473e-08)
+[node name="Skeleton3D" parent="Model/Armature" parent_id_path=PackedInt32Array(804104882, 385686406) index="0" unique_id=117988584]
+bones/0/rotation = Quaternion(0.13980082, 0, 0, 0.99017966)
+bones/1/rotation = Quaternion(0.13543327, 0, 0, 0.9907865)
+bones/2/position = Vector3(0.46210155, 0.054404236, 0.059702687)
+bones/2/rotation = Quaternion(0.41077018, -0.2779685, -0.8054528, 0.32441822)
+bones/3/position = Vector3(0.39191613, 0.8629344, 1.8548121e-07)
+bones/3/rotation = Quaternion(0.07023906, -0.12814045, -0.5619009, 0.8141952)
+bones/4/position = Vector3(-0.4621016, 0.054404236, 0.059702687)
+bones/4/rotation = Quaternion(0.41077012, 0.27796853, 0.80545276, 0.32441825)
+bones/5/position = Vector3(-0.39191622, 0.8629344, 1.8548121e-07)
+bones/5/rotation = Quaternion(0.07023909, 0.12814046, 0.5619008, 0.8141953)
+
+[node name="Head_EQP_Spot" type="BoneAttachment3D" parent="Model/Armature/Skeleton3D" index="4" unique_id=1528373088]
+transform = Transform3D(1, 0, 0, 0, 0.851361, -0.52458024, 0, 0.52458024, 0.851361, 3.228585e-08, 0.36649173, 0.2768558)
 bone_name = "Head_2"
 bone_idx = 1
 
 [node name="Head_EQP_Mesh" type="MeshInstance3D" parent="Model/Armature/Skeleton3D/Head_EQP_Spot" unique_id=748711616]
 
-[node name="Hand_R_EQP_Spot" type="BoneAttachment3D" parent="Model/Armature/Skeleton3D" parent_id_path=PackedInt32Array(804104882, 1338637529) index="5" unique_id=911295639]
-transform = Transform3D(-0.27559835, -0.96127284, -2.2435998e-07, 0.9612728, -0.27559838, -1.3226744e-07, 6.531185e-08, -2.521238e-07, 1, -0.39191613, 0.26851475, 1.617564e-07)
+[node name="Hand_R_EQP_Spot" type="BoneAttachment3D" parent="Model/Armature/Skeleton3D" index="5" unique_id=911295639]
+transform = Transform3D(0.3356949, -0.896993, 0.28759757, 0.93244135, 0.27311367, -0.23656248, 0.13364804, 0.34758067, 0.9280764, -0.3919162, 0.23478383, 0.23890859)
 bone_name = "Arm.R"
 bone_idx = 5
 

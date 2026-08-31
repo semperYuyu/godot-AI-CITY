@@ -1,6 +1,7 @@
 local GlobalVariables = {
 	extends = Node;
 	global_interact = true;
+	choice_open = false; -- got to separate these into more specific globals
 	menu_open = false;
 	gravity = 100;
 	mouse_sensitivity = 0.2 / 25; -- max should be 1, allow to be changed via slider

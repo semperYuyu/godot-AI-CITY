@@ -3,7 +3,7 @@ local Equippables = {}
 local default_stats = {
 	name = "Broken Stick";
 	type = "Weapon";
-	placement = "Hand-Right";
+	placement = "Hand_Right";
 	description = "A stick, snapped in half";
 	dmg = 1;
 	def = 1;
@@ -33,6 +33,7 @@ Equippables.Umbrella = {
 	type = "Utility";
 	placement = "Hand_Right";
 	description = "an umbrella :D";
+	mesh_path = "res://models/Umbrella.glb";
 }
 
 

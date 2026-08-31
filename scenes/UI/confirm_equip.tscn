@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://b0qh116esilia"]
+
+[ext_resource type="Script" uid="uid://da0sh2poxvknd" path="res://scripts/confirm_equip.lua" id="1_m0eir"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oo0i2"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 15
+border_width_top = 15
+border_width_right = 15
+border_width_bottom = 15
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="ConfirmEquip" type="Panel" unique_id=1677878628]
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.688
+anchor_right = 0.85
+anchor_bottom = 0.9480001
+offset_left = 0.19999695
+offset_top = 0.17599487
+offset_right = -0.2000122
+offset_bottom = -0.30407715
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_oo0i2")
+script = ExtResource("1_m0eir")
+
+[node name="Yes" type="Button" parent="." unique_id=1882924451]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.075
+anchor_top = 0.44900003
+anchor_right = 0.26000002
+anchor_bottom = 0.794
+offset_left = -7.700012
+offset_top = 0.035987854
+offset_right = 0.41596985
+offset_bottom = 0.06098938
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Confirm"
+
+[node name="No" type="Button" parent="." unique_id=1483298518]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.73300004
+anchor_top = 0.44900003
+anchor_right = 0.92700005
+anchor_bottom = 0.794
+offset_left = 0.25195313
+offset_top = 0.035987854
+offset_right = -0.23608398
+offset_bottom = 0.06098938
+grow_vertical = 2
+theme_override_font_sizes/font_size = 40
+text = "Do Not"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1975446454]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.062000003
+anchor_top = 0.136
+anchor_right = 0.93100005
+anchor_bottom = 0.39400002
+offset_left = -0.27200317
+offset_top = -0.09600067
+offset_right = -0.036071777
+offset_bottom = 0.015991211
+theme_override_font_sizes/normal_font_size = 80
+text = "mewow"
+scroll_active = false
+
+[connection signal="pressed" from="Yes" to="." method="_on_yes_pressed"]
+[connection signal="pressed" from="No" to="." method="_on_no_pressed"]

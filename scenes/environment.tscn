@@ -61,7 +61,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016198337, 29.905739, -976.
 [node name="Objects" type="Node3D" parent="." unique_id=1521170830]
 
 [node name="House" parent="Objects" unique_id=2041354721 instance=ExtResource("3_d5dl1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.82458, 14.972355, -28.494785)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.188686, 14.972355, -28.494785)
+
+[node name="House2" parent="Objects" unique_id=1607032137 instance=ExtResource("3_d5dl1")]
+transform = Transform3D(0.9999952, 0.0028490594, 0.0012367999, -0.0028487614, 0.99999595, -0.00024372316, -0.0012374858, 0.00024021658, 0.9999992, 26.62907, 14.972355, -30.121517)
+
+[node name="House3" parent="Objects" unique_id=875417321 instance=ExtResource("3_d5dl1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.59746, 14.972355, 81.23305)
+
+[node name="House4" parent="Objects" unique_id=28149527 instance=ExtResource("3_d5dl1")]
+transform = Transform3D(0.015318761, 0, 0.9998827, 0, 1, 0, -0.9998827, 0, 0.015318761, 356.875, 14.972355, -158.80988)
+
+[node name="House5" parent="Objects" unique_id=2010110909 instance=ExtResource("3_d5dl1")]
+transform = Transform3D(-0.9998211, 0, 0.018913181, 0, 1, 0, -0.018913181, 0, -0.9998211, 18.958485, 14.972355, -173.11423)
+
+[node name="House6" parent="Objects" unique_id=1046201111 instance=ExtResource("3_d5dl1")]
+transform = Transform3D(-0.9998211, 0, 0.018913181, 0, 1, 0, -0.018913181, 0, -0.9998211, -20.675014, 14.972355, -173.11423)
 
 [node name="Table" parent="Objects" unique_id=1749061345 instance=ExtResource("4_0psjf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6082683, -65.70448)
@@ -76,6 +91,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.8215914, 25.246777, -101.35
 [node name="TextBoxes" type="Node3D" parent="UI" unique_id=1589164431]
 
 [node name="Menus" type="Node3D" parent="UI" unique_id=1996885071]
+
+[node name="Choices" type="Node3D" parent="UI" unique_id=823143647]
 
 [editable path="Player"]
 [editable path="Player/Model"]

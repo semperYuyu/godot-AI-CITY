@@ -14,8 +14,6 @@ function NPCInteractArea:_ready()
 	"Take this";
 	"It\'ll be useful i think";
 	"(You got the Fish).";
-	"(You got the Stick).";
-	"(You got the API Key).";
 }
 	local second =
 	{
@@ -30,8 +28,6 @@ function NPCInteractArea:_ready()
 	GlobalVariables:upon_completion(self, function()
 		-- this is here so that it runs at the END of the textbox instead of during it
 				Inventory:addConsumable(Consumables.Fish);
-				Inventory:addEquippable(Equippables.Stick);
-				Inventory:addKeyItem(KeyItems.API_Key);
 	end)
 end
 

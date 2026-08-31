@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://b05q6xxalptr8"]
 
+[ext_resource type="Script" uid="uid://cd4y2esorvn55" path="res://scripts/InventoryItem.lua" id="1_psx0f"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mu86f"]
 bg_color = Color(0, 0, 0, 1)
 border_width_left = 10
@@ -21,3 +23,6 @@ size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = SubResource("StyleBoxFlat_mu86f")
 text = "meow"
+script = ExtResource("1_psx0f")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

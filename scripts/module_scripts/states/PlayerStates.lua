@@ -30,7 +30,10 @@ PlayerStates.Idle = {
 		elseif PlayerMethods.attemptJump() and self:is_on_floor() then
 			self:switchState(PlayerStates.Jump);
 			return;
-		end;
+		elseif Input:is_action_pressed("TEST_ANIM") then
+			self:switchState(PlayerStates.Test_Anim);
+			return;
+		end
 	end;
 
 	Physics_Update = function (self)
@@ -179,6 +182,32 @@ PlayerStates.Fall = {
 
 	Physics_Update = function (self, dt)
 		GenericMethods.fall(self, dt)
+	end;
+}
+
+PlayerStates.Test_Anim = {
+	Enter = function (self)
+		GenericMethods.playAnimation(self, "HoldItem")
+		return;
+	end;
+
+	Exit = function (self)
+		GenericMethods.stopAnimation(self)
+		return;
+	end;
+
+	Input = function(self, event)
+
+	end;
+
+	Update = function (self)
+		if not Input:is_action_pressed("TEST_ANIM") then
+			self:switchState(PlayerStates.Idle)
+			return;
+		end;
+	end;
+
+	Physics_Update = function (self, dt)
 	end;
 }
 

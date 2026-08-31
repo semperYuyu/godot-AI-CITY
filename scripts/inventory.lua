@@ -62,6 +62,13 @@ Inventory.Equip = function(self, Item)
 	local Player_Equip_Spot = GlobalVariables:get_node("/root/Environment/Player/Model/Armature/Skeleton3D/" .. equip_placement.path)
 	local Equip_Item = Scene_Item:instantiate()
 	Equip_Item.position = equip_placement.position
+	local current_equip = Player_Equip_Spot:get_child(0)
+
+	if current_equip then
+		Player_Equip_Spot:remove_child(current_equip)
+		current_equip:queue_free()
+	end
+
 	Player_Equip_Spot:add_child(Equip_Item)
 
 end;
